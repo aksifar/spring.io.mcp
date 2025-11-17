@@ -1,7 +1,13 @@
 package dev.aksifar.mcp;
 
+import dev.aksifar.mcp.tools.SessionTools;
+import org.springframework.ai.support.ToolCallbacks;
+import org.springframework.ai.tool.ToolCallback;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+import java.util.List;
 
 @SpringBootApplication
 public class Application {
@@ -10,4 +16,9 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 
+    //for MCP client to use the session tools
+    @Bean
+    public List<ToolCallback> springIOSessionTools(SessionTools sessionTools) {
+        return List.of(ToolCallbacks.from(sessionTools));
+    }
 }
